@@ -15,7 +15,11 @@ export function getAnalyticsMeasurementId() {
 }
 
 export function isAnalyticsEnabled() {
-  return typeof window !== "undefined" && Boolean(GA_MEASUREMENT_ID);
+  return (
+    typeof window !== "undefined" &&
+    typeof window.gtag === "function" &&
+    Boolean(GA_MEASUREMENT_ID)
+  );
 }
 
 export function trackPageView(url: string) {
